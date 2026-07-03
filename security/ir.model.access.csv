@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_learn_employee_user,access_learn_employee_user,model_learn_employee,base.group_user,1,1,1,1
+access_learn_product,access.learn.product,model_learn_product,base.group_user,1,1,1,1
+access_learn_department,access.learn.department,model_learn_department,base.group_user,1,1,1,1
+access_learn_supplier,access.learn.supplier,model_learn_supplier,base.group_user,1,1,1,1
+access_learn_job,access.learn.job,model_learn_job,base.group_user,1,1,1,1
+access_learn_customer,access.learn.customer,model_learn_customer,base.group_user,1,1,1,1
+access_learn_employee_leave_wizard,access.learn.employee.leave.wizard,model_learn_employee_leave_wizard,base.group_user,1,1,1,1
+

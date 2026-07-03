@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- List (Tree) View -->
+        <record id="view_learn_employee_list" model="ir.ui.view">
+            <field name="name">learn.employee.list</field>
+            <field name="model">learn.employee</field>
+            <field name="arch" type="xml">
+                <list string="Employees" decoration-muted="employee_state == 'leave'">
+                    <field name="name"/>
+                    <field name="employee_code"/>
+                    <field name="employee_state" widget="badge" decoration-info="employee_state == 'onboard'" decoration-success="employee_state == 'active'" decoration-danger="employee_state == 'leave'"/>
+                    <field name="gender"/>
+                    <field name="department_id"/>
+                    <field name="job_ids" widget="many2many_tags"/>
+                    <field name="dob"/>
+                    <field name="age"/>
+                    <field name="phone"/>
+                    <field name="email"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_learn_employee_form" model="ir.ui.view">
+            <field name="name">learn.employee.form</field>
+            <field name="model">learn.employee</field>
+            <field name="arch" type="xml">
+                <form string="Employee">
+                    <header>
+                        <button name="action_chuyen_task" 
+                                string="CHUYỂN TASK" 
+                                type="object" 
+                                class="btn-primary" 
+                                invisible="state == 'release' or employee_state == 'leave'"/>
+                        <button name="action_delete_employee"
+                                string="🗑️ Xóa"
+                                type="object"
+                                class="btn-danger"
+                                confirm="Bạn có chắc muốn xóa nhân viên này không?"
+                                invisible="not id"/>
+                        <button name="to_active" 
+                                string="Nhận việc (Active)" 
+                                type="object" 
+                                class="btn-primary" 
+                                invisible="employee_state != 'onboard'"/>
+                        <button name="action_open_leave_wizard" 
+                                string="Cho nghỉ việc" 
+                                type="object" 
+                                class="btn-secondary" 
+                                invisible="employee_state == 'leave'"/>
+                        <button name="to_onboard" 
+                                string="Onboard" 
+                                type="object" 
+                                class="btn-info" 
+                                invisible="employee_state == 'onboard'"/>
+                        
+                        <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                    </header>
+                    
+                    <sheet>
+                        <field name="image_1920" widget="image" class="oe_avatar" options="{'zoom': true}"/>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1>
+                                <field name="name" placeholder="name of employee" required="1"/>
+                            </h1>
+                            <div>
+                                <span class="o_field_widget">Mã: </span>
+                                <field name="employee_code" readonly="1"/>
+                            </div>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="employee_state" readonly="1"/>
+                                <field name="leave_reason" invisible="employee_state != 'leave'" readonly="1"/>
+                                <field name="department_id"
+                                    options="{'no_create': True, 'no_quick_create': True, 'no_open': True}"/>
+                                <field name="department_description" readonly="1"/>
+                                <field name="dob" string="Birthday"/>
+                                <field name="age" readonly="1"/>
+                                <field name="phone" required="1"/>
+                                <field name="gender"/>
+                            </group>
+                            <group>
+                                <field name="job_ids"
+                                    widget="many2many_tags"
+                                    placeholder="Select Job Positions..."
+                                    options="{'no_create': True, 'no_quick_create': True, 'no_open': True}"/>
+                                <field name="address" placeholder="Residential Address"/>
+                                <field name="company"/>
+                                <field name="email"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_learn_employee_search" model="ir.ui.view">
+            <field name="name">learn.employee.search</field>
+            <field name="model">learn.employee</field>
+            <field name="arch" type="xml">
+                <search string="Search Employees">
+                    <field name="name" string="Họ tên hoặc Mã" filter_domain="['|', ('name', 'ilike', self), ('employee_code', 'ilike', self)]"/>
+                    <field name="phone"/>
+                    <field name="email"/>
+                    <field name="department_id"/>
+
+                    <!-- Bộ lọc (Filters) -->
+                    <filter string="Mới Onboard" name="onboard" domain="[('employee_state', '=', 'onboard')]"/>
+                    <filter string="Đang làm việc" name="active" domain="[('employee_state', '=', 'active')]"/>
+                    <filter string="Đã nghỉ việc" name="leave" domain="[('employee_state', '=', 'leave')]"/>
+                    
+                    <separator/>
+                    <filter string="Nam" name="male" domain="[('gender', '=', 'male')]"/>
+                    <filter string="Nữ" name="female" domain="[('gender', '=', 'female')]"/>
+
+                    <!-- Nhóm theo (Group By) -->
+                    <group expand="0" string="Group By">
+                        <filter string="Phòng ban" name="group_by_department" context="{'group_by': 'department_id'}"/>
+                        <filter string="Trạng thái nhân sự" name="group_by_status" context="{'group_by': 'employee_state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Window Action -->
+        <record id="action_learn_employee" model="ir.actions.act_window">
+            <field name="name">Employees</field>
+            <field name="res_model">learn.employee</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_learn_employee_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first employee record!
+                </p>
+            </field>
+        </record>
+
+        <!-- Root Menu -->
+        <menuitem id="menu_learn_employee_root" name="Odoo Learn" sequence="10"/>
+
+        <!-- Action Menu under Root -->
+        <menuitem id="menu_learn_employee" name="Employees" parent="menu_learn_employee_root" action="action_learn_employee" sequence="10"/>
+    </data>
+</odoo>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- List View -->
+        <record id="view_learn_job_list" model="ir.ui.view">
+            <field name="name">learn.job.list</field>
+            <field name="model">learn.job</field>
+            <field name="arch" type="xml">
+                <list string="Job Positions">
+                    <field name="name"/>
+                    <field name="code"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_learn_job_form" model="ir.ui.view">
+            <field name="name">learn.job.form</field>
+            <field name="model">learn.job</field>
+            <field name="arch" type="xml">
+                <form string="Job Position">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name" placeholder="Job Title" required="1"/>
+                            </group>
+                            <group>
+                                <field name="code" placeholder="Job Code"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Description" name="description_page">
+                                <field name="description" placeholder="Job description..."/>
+                            </page>
+                            <page string="Employees" name="employees_page">
+                                <field name="employee_ids" widget="many2many">
+                                    <list string="Employees">
+                                        <field name="name"/>
+                                        <field name="phone"/>
+                                        <field name="email"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_learn_job_search" model="ir.ui.view">
+            <field name="name">learn.job.search</field>
+            <field name="model">learn.job</field>
+            <field name="arch" type="xml">
+                <search string="Search Job Positions">
+                    <field name="name"/>
+                    <field name="code"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Window Action -->
+        <record id="action_learn_job" model="ir.actions.act_window">
+            <field name="name">Job Positions</field>
+            <field name="res_model">learn.job</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_learn_job_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first job position record!
+                </p>
+            </field>
+        </record>
+
+        <!-- Action Menu under Root -->
+        <menuitem id="menu_learn_job" name="Jobs" parent="menu_learn_employee_root" action="action_learn_job" sequence="40"/>
+    </data>
+</odoo>

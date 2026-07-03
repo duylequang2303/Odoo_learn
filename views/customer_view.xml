@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- List View -->
+        <record id="view_learn_customer_list" model="ir.ui.view">
+            <field name="name">learn.customer.list</field>
+            <field name="model">learn.customer</field>
+            <field name="arch" type="xml">
+                <list string="Customers">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="phone"/>
+                    <field name="email"/>
+                    <field name="gender"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_learn_customer_form" model="ir.ui.view">
+            <field name="name">learn.customer.form</field>
+            <field name="model">learn.customer</field>
+            <field name="arch" type="xml">
+                <form string="Customer">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1>
+                                <field name="name" placeholder="Customer Name" required="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="code" placeholder="Customer Code"/>
+                                <field name="phone" placeholder="Phone Number"/>
+                                <field name="email" placeholder="Email Address"/>
+                            </group>
+                            <group>
+                                <field name="gender"/>
+                                <field name="date_of_birth"/>
+                                <field name="address" placeholder="Address"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Notes" name="notes_page">
+                                <field name="description" placeholder="Customer notes..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_learn_customer_search" model="ir.ui.view">
+            <field name="name">learn.customer.search</field>
+            <field name="model">learn.customer</field>
+            <field name="arch" type="xml">
+                <search string="Search Customers">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="phone"/>
+                    <field name="email"/>
+                    <filter string="Male" name="filter_male" domain="[('gender','=','male')]"/>
+                    <filter string="Female" name="filter_female" domain="[('gender','=','female')]"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Window Action -->
+        <record id="action_learn_customer" model="ir.actions.act_window">
+            <field name="name">Customers</field>
+            <field name="res_model">learn.customer</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_learn_customer_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first customer record!
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu Item -->
+        <menuitem id="menu_learn_customer" name="Customers" parent="menu_learn_employee_root" action="action_learn_customer" sequence="60"/>
+    </data>
+</odoo>

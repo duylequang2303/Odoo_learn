@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- List View -->
+        <record id="view_learn_product_list" model="ir.ui.view">
+            <field name="name">learn.product.list</field>
+            <field name="model">learn.product</field>
+            <field name="arch" type="xml">
+                <list string="Products">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="price"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_learn_product_form" model="ir.ui.view">
+            <field name="name">learn.product.form</field>
+            <field name="model">learn.product</field>
+            <field name="arch" type="xml">
+                <form string="Product">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name" placeholder="Product Name"/>
+                                <field name="code" placeholder="Product Code"/>
+                            </group>
+                            <group>
+                                <field name="price"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Description" name="description_page">
+                                <field name="description" placeholder="Product description..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_learn_product_search" model="ir.ui.view">
+            <field name="name">learn.product.search</field>
+            <field name="model">learn.product</field>
+            <field name="arch" type="xml">
+                <search string="Search Products">
+                    <field name="name"/>
+                    <field name="code"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Window Action -->
+        <record id="action_learn_product" model="ir.actions.act_window">
+            <field name="name">Products</field>
+            <field name="res_model">learn.product</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_learn_product_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first product record!
+                </p>
+            </field>
+        </record>
+
+        <!-- Action Menu under Root -->
+        <menuitem id="menu_learn_product" name="Products" parent="menu_learn_employee_root" action="action_learn_product" sequence="20"/>
+    </data>
+</odoo>

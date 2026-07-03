@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- List View -->
+        <record id="view_learn_department_list" model="ir.ui.view">
+            <field name="name">learn.department.list</field>
+            <field name="model">learn.department</field>
+            <field name="arch" type="xml">
+                <list string="Departments">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="employee_count"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_learn_department_form" model="ir.ui.view">
+            <field name="name">learn.department.form</field>
+            <field name="model">learn.department</field>
+            <field name="arch" type="xml">
+                <form string="Department">
+                    <header>
+                        <button name="generate_employee" string="Tạo nhân viên tự động" type="object" class="btn-primary"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_employees" type="object" class="oe_stat_button" icon="fa-users">
+                                <field name="employee_count" string="Nhân viên" widget="statinfo"/>
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name" placeholder="Department Name" required="1"/>
+                            </group>
+                            <group>
+                                <field name="code" placeholder="Department Code"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Description" name="description_page">
+                                <field name="description" placeholder="Department description..."/>
+                            </page>
+                            <page string="Employees" name="employees_page">
+                                <field name="employee_ids" widget="many2many">
+                                    <list string="Employees">
+                                        <field name="name"/>
+                                        <field name="phone"/>
+                                        <field name="email"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_learn_department_search" model="ir.ui.view">
+            <field name="name">learn.department.search</field>
+            <field name="model">learn.department</field>
+            <field name="arch" type="xml">
+                <search string="Search Departments">
+                    <field name="name"/>
+                    <field name="code"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Window Action -->
+        <record id="action_learn_department" model="ir.actions.act_window">
+            <field name="name">Departments</field>
+            <field name="res_model">learn.department</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_learn_department_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first department record!
+                </p>
+            </field>
+        </record>
+
+        <!-- Action Menu under Root -->
+        <menuitem id="menu_learn_department" name="Departments" parent="menu_learn_employee_root" action="action_learn_department" sequence="30"/>
+    </data>
+</odoo>
